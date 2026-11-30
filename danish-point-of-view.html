@@ -246,6 +246,36 @@ a{color:inherit}
 .custom-cursor{display:none!important}
 .custom-cursor--visible{transform:translate(-50%,-50%) scale(1)}
 </style>
+<style id="dc-nav-like-home">
+/* menu overlay = same as home (shed.design) nav: full-screen pink, own top bar, big left items at the bottom with 1px lines */
+.dpov-nav{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:0!important;padding:0!important;color:#000;z-index:10000;overflow-y:auto;transform:none}
+.dpov-nav.is-open{transform:none}
+.dpov-nav__top{position:relative;flex:0 0 auto;height:52px}
+.dpov-nav__logo{position:absolute;left:8px;top:8px;color:#000;font-family:OwnersWeb,sans-serif;font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1;text-decoration:none}
+.dpov-nav__pill{display:none}
+.dpov-nav__close{position:absolute;right:8px;top:14px;display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;color:#000;cursor:pointer;font-family:SequelWeb,sans-serif;font-size:16px;font-weight:700;letter-spacing:.01em;line-height:.8;text-transform:uppercase}
+.dpov-nav__close svg{width:10px;height:10px;transform:rotate(45deg)}
+.dpov-nav__list{list-style:none;margin:auto 0 0;padding:0 8px;flex:0 0 auto}
+.dpov-nav__item{display:block!important;position:relative;border-bottom:0;padding-top:.02em;font-family:OwnersWeb,sans-serif;font-size:68px;font-weight:600;letter-spacing:-.02em;line-height:.81;text-transform:uppercase;gap:0}
+.dpov-nav__item:first-child{padding-top:0}
+.dpov-nav__item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#000;transform-origin:right center;transition:transform .6s cubic-bezier(.14,1,.34,1)}.dpov-nav__item:last-child::after{display:none}@media (hover:hover){.dpov-nav__list:hover .dpov-nav__item:not(:hover)::after{transform:scaleX(.008)}}
+.dpov-nav .dpov-nav__link{display:block;color:#000;font:inherit;letter-spacing:inherit;line-height:inherit;text-decoration:none;text-transform:uppercase;transition:color .3s}
+.dpov-nav .dpov-nav__link:hover,.dpov-nav .dpov-nav__link--active{color:#FFFCAE}
+.dpov-nav:has(.dpov-nav__link:hover:not(.dpov-nav__link--active)) .dpov-nav__link--active{color:#000}
+.dpov-nav .dpov-nav__hint{display:none!important}
+@media (min-width:1024px){
+.dpov-nav__top{height:3.6vw}
+.dpov-nav__logo{left:.75vw;top:.75vw;font-size:2vw}
+.dpov-nav__pill{display:block;position:absolute;left:50%;top:1.11vw;transform:translateX(-50%);border:1px solid #000;border-radius:999px;color:#000;font-family:SequelWeb,sans-serif;font-size:.875vw;font-weight:400;letter-spacing:.03em;line-height:1.1;padding:.0625vw .5625vw .125vw;text-transform:uppercase;white-space:nowrap}
+.dpov-nav__close{right:.75vw;top:.97vw;gap:.28vw;font-size:1.5vw}
+.dpov-nav__close svg{width:1.39vw;height:1.39vw}
+.dpov-nav__list{padding:0 .75vw}
+.dpov-nav__item{font-size:10.625vw}
+}
+@media (min-width:1024px) and (hover:hover){
+.dpov-nav .dpov-nav__item:hover .dpov-nav__hint{display:block!important;position:absolute;right:0;bottom:.44vw;background:#000;color:#FBCBDA;border-radius:999px;font-family:SequelWeb,sans-serif;font-size:1.1875vw;font-weight:400;letter-spacing:.03em;line-height:1.1;padding:.0625vw .5625vw .125vw;text-transform:uppercase;white-space:nowrap;z-index:2}
+}
+</style>
 </head>
 <body>
 <script>if(/\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\.html$/,"")+location.search+location.hash);}</script>
@@ -269,12 +299,19 @@ a{color:inherit}
   </button>
 </div>
 
-<nav class="dpov-nav" id="dpovNav">
-  <span class="dpov-nav__item"><a href="index.html#choose-style" class="dpov-nav__link">STYLES</a><span class="dpov-nav__hint">обрати свій стиль</span></span>
-  <span class="dpov-nav__item"><a href="index.html#packages" class="dpov-nav__link">PRICING</a><span class="dpov-nav__hint">пакети та ціни</span></span>
-  <span class="dpov-nav__item"><a href="how-it-works.html" class="dpov-nav__link">HOW IT WORKS</a><span class="dpov-nav__hint">як ми працюємо</span></span>
-  <span class="dpov-nav__item"><a href="danish-point-of-view.html" class="dpov-nav__link dpov-nav__link--active">ABOUT</a><span class="dpov-nav__hint">наш данський погляд</span></span>
-  <span class="dpov-nav__item"><a href="contact.html" class="dpov-nav__link">CONTACT</a><span class="dpov-nav__hint">написати нам</span></span>
+<nav class="dpov-nav" id="dpovNav" aria-label="Навігація">
+  <div class="dpov-nav__top">
+    <a href="index.html" class="dpov-nav__logo" aria-label="Danish Interior">Danish.</a>
+    <span class="dpov-nav__pill">LET’S FIND YOUR ATMOSPHERE</span>
+    <button type="button" class="dpov-nav__close" aria-label="Закрити навігацію"><svg viewBox="0 0 19 19" xmlns="http://www.w3.org/2000/svg"><path stroke="currentColor" stroke-width="1.2" d="M19 9.5H0M9.5 19V0"/></svg><span>ЗАКРИТИ</span></button>
+  </div>
+  <ol class="dpov-nav__list">
+    <li class="dpov-nav__item"><a href="index.html#choose-style" class="dpov-nav__link">STYLES</a><span class="dpov-nav__hint">обрати свій стиль</span></li>
+    <li class="dpov-nav__item"><a href="index.html#packages" class="dpov-nav__link">PRICING</a><span class="dpov-nav__hint">пакети та ціни</span></li>
+    <li class="dpov-nav__item"><a href="how-it-works.html" class="dpov-nav__link">HOW IT WORKS</a><span class="dpov-nav__hint">як ми працюємо</span></li>
+    <li class="dpov-nav__item"><a href="danish-point-of-view.html" class="dpov-nav__link dpov-nav__link--active">ABOUT</a><span class="dpov-nav__hint">наш данський погляд</span></li>
+    <li class="dpov-nav__item"><a href="contact.html" class="dpov-nav__link">CONTACT</a><span class="dpov-nav__hint">написати нам</span></li>
+  </ol>
 </nav>
 
 <!-- 01. HERO -->
@@ -621,5 +658,6 @@ a{color:inherit}
   window.addEventListener('resize', function(){ goTo(current); });
 })();
 </script>
-<style>@media (max-width:767px){.hiw-quotes__text{font-size:min(3rem,calc((83.3333vw - 3.2rem) / 7.2))}}</style><style>@media (max-width:767px){.learn__title{font-size:min(3.6rem,14.6vw)}}</style><style>@media (max-width:340px){h1,h2,h3,h4,p,li,a,blockquote{overflow-wrap:anywhere}}</style><script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});});}window.addEventListener("pageshow",function(e){if(!e.persisted||!window.fetch)return;fetch(location.href,{method:"HEAD",cache:"no-cache"}).then(function(r){var lm=r.headers.get("last-modified");if(lm&&new Date(lm)-new Date(document.lastModified)>1000)location.reload();}).catch(function(){});});</script></body>
+<style>@media (max-width:767px){.hiw-quotes__text{font-size:min(3rem,calc((83.3333vw - 3.2rem) / 7.2))}}</style><style>@media (max-width:767px){.learn__title{font-size:min(3.6rem,14.6vw)}}</style><style>@media (max-width:340px){h1,h2,h3,h4,p,li,a,blockquote{overflow-wrap:anywhere}}</style><script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});});}window.addEventListener("pageshow",function(e){if(!e.persisted||!window.fetch)return;fetch(location.href,{method:"HEAD",cache:"no-cache"}).then(function(r){var lm=r.headers.get("last-modified");if(lm&&new Date(lm)-new Date(document.lastModified)>1000)location.reload();}).catch(function(){});});</script><script>(function(){var c=document.querySelector('.dpov-nav__close'),t=document.getElementById('navToggle');if(c&&t)c.addEventListener('click',function(){t.click();});document.addEventListener('keydown',function(e){var n=document.getElementById('dpovNav');if(e.key==='Escape'&&n&&n.classList.contains('is-open')&&t)t.click();});})();</script>
+</body>
 </html>
